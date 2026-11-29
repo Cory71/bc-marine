@@ -1,5 +1,7 @@
 // More DFO tide stations, found by search (they aren't in the region lists).
 // Generated on 2026-10-29 from DFO's station list (stations with tide predictions).
+// Stations DFO currently has no tide predictions for are left out (checked 2026-11-29:
+// Boom Islet, Houston Stewart Channel West, Malibu Islet, Naden Harbour, North Galiano).
 // Each one's EC forecast area comes from EC's area shapes; its region and coast
 // labels come from the nearest hand-checked place in the same area.
 export const EXTRA_TIDE_STATIONS = [
@@ -199,14 +201,6 @@ export const EXTRA_TIDE_STATIONS = [
     region: 'Hecate Strait',
     coast: 'North Coast',
     ecSubarea: 'northern half',
-  },
-  {
-    id: '5cebf1de3d0f4a073c4bb956',
-    name: 'Boom Islet',
-    lat: 49.7452,
-    lon: -123.9038,
-    region: 'Georgia Strait North',
-    coast: 'Strait of Georgia',
   },
   {
     id: '5cebf1e23d0f4a073c4bc0da',
@@ -943,15 +937,6 @@ export const EXTRA_TIDE_STATIONS = [
     coast: 'Strait of Georgia',
   },
   {
-    id: '5cebf1de3d0f4a073c4bba1a',
-    name: 'Houston Stewart Channel West',
-    lat: 52.0833,
-    lon: -131.1167,
-    region: 'West Coast Haida Gwaii',
-    coast: 'North Coast',
-    ecSubarea: 'southern half',
-  },
-  {
     id: '5dd3064ee0fdc4b9b4be68f0',
     name: 'Hudson Bay Passage',
     lat: 54.457,
@@ -1279,14 +1264,6 @@ export const EXTRA_TIDE_STATIONS = [
     coast: 'West Coast Vancouver Island',
   },
   {
-    id: '5dd3064ee0fdc4b9b4be6901',
-    name: 'Malibu Islet',
-    lat: 50.163,
-    lon: -123.85,
-    region: 'Georgia Strait North',
-    coast: 'Strait of Georgia',
-  },
-  {
     id: '5cebf1df3d0f4a073c4bbd33',
     name: 'Maple Bay',
     lat: 48.8157,
@@ -1445,15 +1422,6 @@ export const EXTRA_TIDE_STATIONS = [
     coast: 'West Coast Vancouver Island',
   },
   {
-    id: '5dd3064de0fdc4b9b4be66da',
-    name: 'Naden Harbour',
-    lat: 54.0358,
-    lon: -132.5656,
-    region: 'Dixon Entrance West',
-    coast: 'North Coast',
-    ecSubarea: 'east of langara',
-  },
-  {
     id: '5cebf1de3d0f4a073c4bb96d',
     name: 'Nanaimo Harbour',
     lat: 49.1628,
@@ -1491,14 +1459,6 @@ export const EXTRA_TIDE_STATIONS = [
     name: 'New Westminster',
     lat: 49.2,
     lon: -122.91,
-    region: 'Georgia Strait South',
-    coast: 'Strait of Georgia',
-  },
-  {
-    id: '5dd3064fe0fdc4b9b4be6b0d',
-    name: 'North Galiano',
-    lat: 48.9947,
-    lon: -123.5839,
     region: 'Georgia Strait South',
     coast: 'Strait of Georgia',
   },

@@ -33,3 +33,28 @@ test('one failed endpoint still returns the other one', async () => {
   expect(first.windSpeedKts).toBe(12);
   expect(first.waveHeightFt).toBeNull();
 });
+
+test('a half-failed result is only cached briefly, so it retries soon', async () => {
+  const body = { hourly: { time: ['2026-10-25T03:00'], wave_height: [1] } };
+  // Forecast endpoint is overloaded (503), marine endpoint answers
+  const fetchMock = vi.fn(url =>
+    Promise.resolve(
+      url.includes('marine')
+        ? new Response(JSON.stringify(body))
+        : new Response('', { status: 503 })
+    )
+  );
+  vi.stubGlobal('fetch', fetchMock);
+  vi.spyOn(console, 'warn').mockImplementation(() => {});
+  vi.useFakeTimers();
+
+  await fetchWeather(48.4, -123.4);
+  expect(fetchMock).toHaveBeenCalledTimes(2);
+
+  // Five minutes later — well inside the normal 30-minute cache
+  vi.advanceTimersByTime(5 * 60 * 1000);
+  await fetchWeather(48.4, -123.4);
+  expect(fetchMock).toHaveBeenCalledTimes(4);
+
+  vi.useRealTimers();
+});

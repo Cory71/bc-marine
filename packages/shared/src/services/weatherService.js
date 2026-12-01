@@ -4,6 +4,8 @@ import { setCache, getCache } from './cache.js';
 import { getJson } from './http.js';
 import { parseUtcTimestamp } from '../bcTime.js';
 
+const PARTIAL_RESULT_TTL_MS = 2 * 60 * 1000; // 2 minutes
+
 // Fetch hourly marine weather for a lat/lon coordinate using Open-Meteo (free, no key needed)
 export async function fetchWeather(lat, lon) {
   const cacheKey = `weather_${lat}_${lon}`;
@@ -76,6 +78,13 @@ export async function fetchWeather(lat, lon) {
     currentDirectionDeg: marine?.ocean_current_direction?.[i] ?? null,
   }));
 
-  setCache(cacheKey, data);
+  // A half-failed result is only kept briefly, so wind/visibility come back soon after an outage
+  const oneEndpointFailed =
+    marineResult.status === 'rejected' || weatherResult.status === 'rejected';
+  if (oneEndpointFailed) {
+    setCache(cacheKey, data, PARTIAL_RESULT_TTL_MS);
+  } else {
+    setCache(cacheKey, data);
+  }
   return data;
 }
